@@ -1,1 +1,32 @@
-run: g++ src/HAIMA_UNLOCK.cpp -o HAIMA_UNLOCK.exe
+name: Build HAIMA_UNLOCK EXE
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Verify compiler
+        run: cl
+
+      - name: Build
+        run: |
+          cl /std:c++20 /EHsc /O2 /DUNICODE /D_UNICODE /MT haima_unlock.cpp /link advapi32.lib ntdll.lib
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: haima_unlock
+          path: haima_unlock.exe
