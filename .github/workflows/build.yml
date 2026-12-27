@@ -1,14 +1,1 @@
-name: Build HAIMA_UNLOCK EXE
-on: [push, workflow_dispatch]
-jobs:
-  build:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Compile HAIMA_UNLOCK
-        run: g++ HAIMA_UNLOCK.cpp -o HAIMA_UNLOCK.exe
-      - name: Upload EXE
-        uses: actions/upload-artifact@v4
-        with:
-          name: HAIMA_UNLOCK-exe
-          path: HAIMA_UNLOCK.exe
+run: g++ src/HAIMA_UNLOCK.cpp -o HAIMA_UNLOCK.exe
